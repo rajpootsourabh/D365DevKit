@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Fields on Forms — D365 Explorer",
+  "version": "1.0.0",
+  "description": "Explore Dynamics 365 entity fields and see exactly which forms each field appears on.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.dynamics.com/*",
+    "https://*.crm.dynamics.com/*",
+    "https://*.microsoftdynamics.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.dynamics.com/*", "https://*.crm.dynamics.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fields on Forms"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "popup.js", "background.js", "content.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16":  "icons/icon.png",
+    "48":  "icons/icon.png",
+    "128": "icons/icon.png"
+  }
+}
